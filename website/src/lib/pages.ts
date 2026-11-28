@@ -8,7 +8,8 @@ const site = (title: string) => `${title} · ${BRAND.name}`;
 
 export const PAGES: PageMeta[] = [
   { path: "/", title: `${BRAND.name} · ${BRAND.tagline}`, description: `${BRAND.headline} ${BRAND.positioning}`, type: "website", image: "og/default.png" },
-  { path: "/research", title: site("Research"), description: `${BRAND.series} Research designs, data and results on the economics of Formula 1.`, type: "website", image: "og/default.png" },
+  { path: "/overview", title: site("Overview"), description: "F1 Moneyball on one page: three studies on money, the cost cap and Grand Prix tourism, what each found, and how to cite them.", type: "website", image: "hub/linkedin-preview.png" },
+  { path: "/research", title: site("Studies"), description: `${BRAND.series} Three studies on the economics of Formula 1: question, data, method and results.`, type: "website", image: "og/default.png" },
   { path: "/lab", title: site("Econometrics Lab"), description: "Compare every published model of Does Money Buy Speed? side by side: estimates, confidence intervals, clustered, bootstrap and Holm-adjusted p-values, and robustness checks.", type: "website", image: "og/does-money-buy-speed.png" },
   { path: "/moneyball", title: site("F1 Moneyball laboratory"), description: "How efficiently do Formula 1 teams convert financial resources into sporting performance? Charts, efficiency measures and models.", type: "website", image: "og/does-money-buy-speed.png" },
   { path: "/cost-cap", title: site("The Cost Cap Paradox"), description: "Did the introduction of the Formula 1 cost cap change competitive balance? Research in progress.", type: "website", image: "og/cost-cap-paradox.png" },

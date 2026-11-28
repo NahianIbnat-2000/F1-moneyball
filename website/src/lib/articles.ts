@@ -320,3 +320,8 @@ export const ARTICLES: Article[] = [
 ];
 
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);
+/** "Study 01" etc., from the order of ARTICLES. Web studies are called studies; only the PDF is a paper. */
+export const studyNo = (slug: string) => `Study ${String(ARTICLES.findIndex((a) => a.slug === slug) + 1).padStart(2, "0")}`;
+/** Display wording for `stage`. "Published" is kept as the stored value but shown as "Complete":
+ *  readers took "published" to mean a journal or an official data release. */
+export const stageLabel = (s: Article["stage"] | undefined) => (s === "Published" ? "Complete" : s ?? "");

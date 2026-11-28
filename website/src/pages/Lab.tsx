@@ -295,7 +295,7 @@ function Reproduce({ models, rob }: { models?: import("../lib/data").DatasetEntr
           <a className="underline decoration-accent" href={`${REPO}src/f1moneyball/econometrics/robustness.py`}>robustness.py</a> (bootstrap, checks, Holm)
         </dd></div>
         <div><dt className="label">Command</dt><dd><code className="font-mono">python -m f1moneyball.pipeline all</code><br /><span className="text-muted">Exact library versions: requirements-lock.txt</span></dd></div>
-        <div><dt className="label">Paper</dt><dd><a className="underline decoration-accent" href={import.meta.env.BASE_URL + PAPER}>Working paper</a>, Sections 4 to 6 · <Link className="underline decoration-accent" to="/research/does-money-buy-speed">Research article</Link> · <Link className="underline decoration-accent" to="/faq">Definitions (FAQ)</Link></dd></div>
+        <div><dt className="label">Paper</dt><dd><a className="underline decoration-accent" href={import.meta.env.BASE_URL + PAPER}>Working paper</a>, Sections 4 to 6 · <Link className="underline decoration-accent" to="/research/does-money-buy-speed">Study 01 (web)</Link> · <Link className="underline decoration-accent" to="/faq">Definitions (FAQ)</Link></dd></div>
       </dl>
     </section>
   );

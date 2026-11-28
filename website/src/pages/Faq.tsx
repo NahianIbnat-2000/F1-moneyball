@@ -5,7 +5,7 @@ import { Callout, PageHeader, Section } from "../components/Ui";
 // Plain-language answers to the questions readers ask most. No estimates are written here:
 // results live in the articles, which carry their dataset versions. This page explains words and choices.
 
-const PAPER = "papers/Ibnat_Does_Money_Buy_Speed_working_paper.pdf";
+const PAPER = import.meta.env.BASE_URL + "papers/Ibnat_Does_Money_Buy_Speed_working_paper.pdf";
 const REPO = "https://github.com/NahianIbnat-2000/F1-moneyball";
 
 interface QA { id: string; q: string; a: ReactNode; text: string }
@@ -22,7 +22,7 @@ const GROUPS: Group[] = [
       qa("does-money-buy-speed", "So, does money buy speed?",
         <>
           <p>Partly. Across teams, money and results go together strongly: the richest teams win most. Within a single team over time, the link is much smaller. Once you remove what happens to every team in the same season, more spending, especially on staff, comes before modestly better results the next season. With eight teams this is suggestive, not proof.</p>
-          <p>For the numbers, see the <Link to="/research/does-money-buy-speed">research article</Link> or the <a href={PAPER}>working paper</a>.</p>
+          <p>For the numbers, see <Link to="/research/does-money-buy-speed">Study 01</Link> or the <a href={PAPER}>working paper</a>.</p>
         </>,
         "Partly. Across teams, money and results go together strongly. Within a single team over time the link is much smaller: more spending, especially on staff, comes before modestly better results the next season. With eight teams this is suggestive, not proof."),
       qa("causal", "Does this prove that spending more makes a team faster?",
@@ -156,7 +156,7 @@ const GROUPS: Group[] = [
         "A personal, independent project by Nahian Ibnat, not connected to Formula 1, the FIA, any team or any university."),
       qa("studied-before", "Has this been studied before? What is new here?",
         <>
-          <p>Yes, all three questions have been studied before, and the articles discuss that work. The closest is Loník and Kotrba (2024, <em>Managerial and Decision Economics</em>), who find that F1 budgets are linked to better results over 2010 to 2020. Student theses have looked at the cost cap and found no clear change in competitive balance so far. Ramasamy and Yeung (2020) find that hosting a Grand Prix raises a country's tourist arrivals by about 6% on average.</p>
+          <p>Yes, all three questions have been studied before, and the studies discuss that work. The closest is Loník and Kotrba (2024, <em>Managerial and Decision Economics</em>), who find that F1 budgets are linked to better results over 2010 to 2020. Student theses have looked at the cost cap and found no clear change in competitive balance so far. Ramasamy and Yeung (2020) find that hosting a Grand Prix raises a country's tourist arrivals by about 6% on average.</p>
           <p>What this project adds: money measures from audited company accounts that can each be traced to a filing; a split between comparing different teams and comparing each team with itself, which give very different answers; methods built for having only a few teams; data that runs into the cost-cap years; and a regional view of Grand Prix tourism instead of whole countries. Everything is public, so it can be checked and rerun.</p>
         </>,
         "Yes. Loník and Kotrba (2024) link F1 budgets to results for 2010 to 2020; theses study the cost cap; Ramasamy and Yeung (2020) study Grand Prix tourism by country. This project adds audited data, a between- versus within-team split, few-team inference, cost-cap years and a regional tourism view."),

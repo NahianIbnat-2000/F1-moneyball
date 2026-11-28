@@ -12,7 +12,7 @@ F1 Moneyball studies how financial resources, regulation, operational efficiency
 
 | | |
 |---|---|
-| **Project overview** | https://nahianibnat-2000.github.io/F1-moneyball/hub/ |
+| **Project overview** | https://nahianibnat-2000.github.io/F1-moneyball/overview/ (the old /hub/ link redirects here) |
 | **Website** | https://nahianibnat-2000.github.io/F1-moneyball/ |
 | **Working paper (PDF)** | [Does Money Buy Speed? Financial Resources and Sporting Performance in Formula 1, 2010 to 2025](https://nahianibnat-2000.github.io/F1-moneyball/papers/Ibnat_Does_Money_Buy_Speed_working_paper.pdf) · LaTeX source in [`paper/`](paper/) |
 | **Research articles** | [Does Money Buy Speed?](https://nahianibnat-2000.github.io/F1-moneyball/research/does-money-buy-speed) · [The Cost Cap Paradox](https://nahianibnat-2000.github.io/F1-moneyball/research/cost-cap-paradox) · [The Grand Prix Economy](https://nahianibnat-2000.github.io/F1-moneyball/research/grand-prix-economy) |

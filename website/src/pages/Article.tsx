@@ -6,6 +6,6 @@ import { articleBySlug } from "../lib/articles";
 export default function ArticlePage() {
   const { slug = "" } = useParams();
   const a = articleBySlug(slug);
-  if (!a) return <PageHeader eyebrow="404" title="Article not found"><Link className="underline mt-4 inline-block" to="/research">All research</Link></PageHeader>;
+  if (!a) return <PageHeader eyebrow="404" title="Study not found"><Link className="underline mt-4 inline-block" to="/research">All studies</Link></PageHeader>;
   return <ResearchArticle a={a} />;
 }

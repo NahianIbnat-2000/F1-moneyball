@@ -1,4 +1,4 @@
-"""Research regression tests: published results, the website and the hub must agree with the approved reference.
+"""Research regression tests: published results, the website and the Overview page must agree with the approved reference.
 
 The reference (data/metadata/reference_results.json) holds the approved headline results. If a pipeline change moves
 a published number, these tests fail until the change is reviewed and the reference is updated on purpose.
@@ -53,13 +53,14 @@ def test_bootstrap_ci_agrees_with_bootstrap_p():
     assert (excludes_zero == (r.p_wild < 0.05)).all()
 
 
-def test_website_and_hub_quote_current_numbers():
+def test_website_and_overview_quote_current_numbers():
     rob = _rob()
     staff = rob.query("check_id == 'baseline' and metric == 'staff_costs' and model == 'twfe'").iloc[0]
     pos = rob.query("check_id == 'position_outcome' and metric == 'staff_costs' and model == 'twfe'").iloc[0]
     places = abs(pos.coef) * math.log(1.1)
     articles = (ROOT / "website" / "src" / "lib" / "articles.ts").read_text()
-    hub = (ROOT / "website" / "public" / "hub" / "index.html").read_text()
+    # The Overview page replaced the standalone /hub/ summary; its findings are hand-written, so check them here.
+    hub = (ROOT / "website" / "src" / "pages" / "Overview.tsx").read_text()
     assert f"{staff.coef:.3f}" in articles
     assert f"about {places:.2f} places" in articles
     assert f"about {places:.1f} places" in hub
@@ -67,7 +68,7 @@ def test_website_and_hub_quote_current_numbers():
     turn = eff[(eff.metric == "turnover") & eff.included.astype(bool)] if "included" in eff else eff[eff.metric == "turnover"]
     corr = turn.resource_share.corr(turn.points_share)
     assert f"correlation {corr:.2f}" in hub
-    assert not re.search(r"1\.8 percentage points more points share", hub), "hub quotes the superseded headline"
+    assert not re.search(r"1\.8 percentage points more points share", hub), "Overview quotes the superseded headline"
 
 
 def test_sample_sizes_consistent_across_outputs():
@@ -129,5 +130,4 @@ def test_ratio_renamed_on_site():
     old = [f"{p.relative_to(ROOT).as_posix()}:{i}" for p in src.rglob("*.ts*")
            for i, line in enumerate(p.read_text().splitlines(), 1)
            if "efficiency ratio" in line.lower() and "earlier versions" not in line.lower()]
-    hub = (ROOT / "website" / "public" / "hub" / "index.html").read_text()
-    assert not old and "efficiency ratio" not in hub.lower(), old
+    assert not old, old

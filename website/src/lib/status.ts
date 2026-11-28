@@ -1,7 +1,7 @@
 import type { DatasetStatus, DatasetStatusValue } from "./data";
 
 export const STATUS_LABEL: Record<DatasetStatusValue, string> = {
-  published: "Published",
+  published: "Available",
   not_yet_collected: "Not yet collected",
   under_validation: "Under validation",
   insufficient_coverage: "Insufficient coverage",

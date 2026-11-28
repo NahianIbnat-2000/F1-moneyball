@@ -10,6 +10,7 @@ const DataExplorer = lazy(() => import("./pages/DataExplorer"));
 const Methodology = lazy(() => import("./pages/Methodology"));
 const About = lazy(() => import("./pages/About"));
 const ArticlePage = lazy(() => import("./pages/Article"));
+const Overview = lazy(() => import("./pages/Overview"));
 const Changelog = lazy(() => import("./pages/Changelog"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Lab = lazy(() => import("./pages/Lab"));
@@ -38,6 +39,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="overview" element={<Overview />} />
           <Route path="research" element={<Research />} />
           <Route path="research/:slug" element={<ArticlePage />} />
           <Route path="moneyball" element={<Moneyball />} />
