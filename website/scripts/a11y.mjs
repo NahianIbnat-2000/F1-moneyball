@@ -14,7 +14,7 @@ import puppeteer from "puppeteer-core";
 const require = createRequire(import.meta.url);
 const axe = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const base = (process.env.A11Y_BASE ?? "http://localhost:4174/").replace(/\/?$/, "/");
-const pages = ["", "research/", "moneyball/", "lab/", "cost-cap/", "grand-prix-economy/", "data/",
+const pages = ["", "overview/", "research/", "moneyball/", "lab/", "cost-cap/", "grand-prix-economy/", "data/",
   "provenance/?team=mclaren&season=2023", "methodology/", "faq/", "about/", "changelog/",
   "research/does-money-buy-speed/", "research/cost-cap-paradox/", "research/grand-prix-economy/"];
 

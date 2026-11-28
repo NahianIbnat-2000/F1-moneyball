@@ -5,9 +5,9 @@ import { useHead } from "../lib/head";
 import { useDataset, useManifest } from "../lib/data";
 import { fmtDate } from "../lib/status";
 
-// Navigation as numbered programme plates. "F1" opens the home page.
+// Navigation as numbered programme plates. The F1 Moneyball logo opens the home page.
 const NAV = [
-  ["/", "Home"], ["/research", "Research"], ["/moneyball", "F1 Moneyball"], ["/lab", "Econometrics Lab"],
+  ["/overview", "Overview"], ["/research", "Studies"], ["/moneyball", "F1 Moneyball"], ["/lab", "Econometrics Lab"],
   ["/data", "Data Explorer"], ["/methodology", "Methodology"], ["/faq", "FAQ"], ["/about", "About"],
 ] as const;
 
@@ -101,9 +101,9 @@ export default function Layout() {
   useHead();
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
   const link = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2 font-mono uppercase tracking-[0.06em] text-[0.78rem] px-2.5 py-2 border-b-2 ${isActive ? "border-accent text-accent-fg" : "border-transparent text-fg hover:text-head hover:border-line"}`;
+    `flex items-center gap-2 font-mono uppercase tracking-[0.06em] text-[0.78rem] px-2.5 py-2 border-b-2 ${isActive ? "border-accent text-head font-medium" : "border-transparent text-fg hover:text-head hover:border-line"}`;
   const items = NAV.map(([to, label], i) => (
-    <NavLink key={to} to={to} end={to === "/"} className={link}>
+    <NavLink key={to} to={to} className={link}>
       <span aria-hidden className="key">F{i + 1}</span>{label}
     </NavLink>
   ));

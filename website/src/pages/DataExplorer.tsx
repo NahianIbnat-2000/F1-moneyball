@@ -70,7 +70,7 @@ function Profile({ entry, status }: { entry: DatasetEntry; status: DatasetStatus
     ["Validation", status.validation_status.replace(/_/g, " ")],
   ];
   return (
-    <div className="grid lg:grid-cols-[2fr_1fr] gap-8">
+    <div className="grid lg:grid-cols-[2fr_1fr] gap-8 [&>*]:min-w-0">
       <div>
         <p className="text-fg leading-relaxed max-w-2xl">{entry.description}</p>
         <dl className="mt-5 grid grid-cols-2 md:grid-cols-3 gap-x-6 border-t-2 border-fg">

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Article, Hypothesis, Reference, ResultBlock, ResultsBasis } from "../../lib/articles";
+import { studyNo, stageLabel } from "../../lib/articles";
 import { Callout } from "../Ui";
 import { BRAND } from "../../lib/brand";
 import { useDataset, useStatuses } from "../../lib/data";
@@ -31,7 +32,7 @@ export function ArticleHeader({ a }: { a: Article }) {
   return (
     <header className="border-b border-line">
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-10">
-        <nav aria-label="Breadcrumb" className="text-xs label"><Link to="/research" className="hover:text-head">Research</Link> / {a.module}</nav>
+        <nav aria-label="Breadcrumb" className="text-xs label"><Link to="/research" className="hover:text-head">Studies</Link> / {studyNo(a.slug)} · {a.module}</nav>
         <div className="eyebrow mt-5">{BRAND.series}</div>
         <h1 className="font-serif text-4xl md:text-5xl font-semibold tracking-tight text-head mt-3 max-w-3xl">{a.title}</h1>
         <p className="mt-4 font-serif italic text-xl text-muted max-w-2xl leading-relaxed">{a.dek}</p>
@@ -46,8 +47,8 @@ export function ArticleMetadata({ a }: { a: Article }) {
   const rows: [string, ReactNode][] = [
     ["Author", a.author],
     ["Series", BRAND.series.replace(/\.$/, "")],
-    ["Stage", a.stage],
-    ["Published", a.publishedOn ? fmtDate(a.publishedOn) : "Not yet published"],
+    ["Stage", stageLabel(a.stage)],
+    ["Posted online", a.publishedOn ? fmtDate(a.publishedOn) : "Not yet posted"],
     ["Text last revised", fmtDate(a.draftRevised)],
     ["Data", ready.label],
     ["Dataset versions", statuses ? a.datasets.map((d) => `${d}: ${statuses[d]?.version ?? "none"}`).join(" · ") : "Status unavailable"],
@@ -117,9 +118,9 @@ export function ResultsPanel({ results, datasets, interactive, basis }: { result
     return (
       <div className="grid gap-4">
         {datasets.some((d) => statuses?.[d]?.status === "published") ? (
-          <p>The written results for this article are not finished. Figures computed from the data published so far are live on the module page{interactive ? <> (<Link className="underline decoration-accent" to={interactive}>open it</Link>)</> : null}; they are labelled there as observations or model estimates. Datasets still missing are listed below.</p>
+          <p>The written results for this study are not finished. Figures computed from the data published so far are live on the module page{interactive ? <> (<Link className="underline decoration-accent" to={interactive}>open it</Link>)</> : null}; they are labelled there as observations or model estimates. Datasets still missing are listed below.</p>
         ) : (
-          <p>No results are published for this article yet. Results will appear here only once they are produced by the pipeline. Datasets still missing are listed below. Each result will be labelled as an observed result, a statistical association, a model estimate, an interpretation or a causal conclusion.</p>
+          <p>No results are published for this study yet. Results will appear here only once they are produced by the pipeline. Datasets still missing are listed below. Each result will be labelled as an observed result, a statistical association, a model estimate, an interpretation or a causal conclusion.</p>
         )}
         {datasets.filter((d) => statuses?.[d]?.status !== "published").map((d) => <DatasetStatusPanel key={d} id={d} compact />)}
       </div>
@@ -156,12 +157,12 @@ export function LimitationsPanel({ items }: { items: string[] }) {
   );
 }
 
-export function DataAvailability({ datasets, label = "Status of the datasets this article uses" }: { datasets: string[]; label?: string }) {
+export function DataAvailability({ datasets, label = "Status of the datasets this study uses" }: { datasets: string[]; label?: string }) {
   const statuses = useStatuses();
   return (
     <div className="overflow-x-auto border-t-2 border-fg font-sans" tabIndex={0} role="region" aria-label={label}>
       <table className="min-w-full text-sm">
-        <caption className="sr-only">Status of the datasets this article uses</caption>
+        <caption className="sr-only">Status of the datasets this study uses</caption>
         <thead className="border-b border-fg/70 text-left label text-head"><tr><th scope="col" className="p-3">Dataset</th><th scope="col" className="p-3">Status</th><th scope="col" className="p-3">Observations</th><th scope="col" className="p-3">Coverage</th><th scope="col" className="p-3">Version</th></tr></thead>
         <tbody>
           {datasets.map((d) => {
