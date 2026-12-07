@@ -1,7 +1,7 @@
 {
   "project": "F1 Moneyball",
-  "generated_at_utc": "2026-11-30T15:47:53+00:00",
-  "pipeline_commit": "55faa1a",
+  "generated_at_utc": "2026-12-07T15:43:26+00:00",
+  "pipeline_commit": "ed8c418",
   "is_synthetic_demo": false,
   "datasets": {
     "constructor_season": {
@@ -1730,7 +1730,7 @@
         "Only five capped seasons with comparable rules (2021-2025).",
         "Dose-response results are suggestive: big spenders may also have adapted differently to the 2022 rules."
       ],
-      "version": "98735db60490",
+      "version": "a15ad3382b03",
       "sources": [
         {
           "id": "jolpica",
@@ -2327,7 +2327,7 @@
         "Valid only if the pre-entry fit is good (see gp_scm_inference).",
         "Other events after entry also enter the gap."
       ],
-      "version": "91ff1e2d910c",
+      "version": "2015cdb5e881",
       "sources": [
         {
           "id": "statistik_austria",
@@ -2465,7 +2465,7 @@
         "With few comparison regions the smallest possible p-value is 1/(regions+1).",
         "Poor pre-entry fit invalidates the estimate."
       ],
-      "version": "cfcb19cb05ee",
+      "version": "7240d4cdbbf4",
       "sources": [
         {
           "id": "statistik_austria",
@@ -2688,7 +2688,7 @@
         "Associations and descriptive comparisons, not causal effects.",
         "Models with six to eight teams stay imprecise even with bootstrap p-values and intervals."
       ],
-      "version": "6000960e967c",
+      "version": "fe45eeb4bcf9",
       "sources": [
         {
           "id": "jolpica",
@@ -2864,7 +2864,7 @@
   "environment": {
     "python": "3.12.16",
     "packages": {
-      "pandas": "3.1.1",
+      "pandas": "3.1.2",
       "numpy": "2.5.5",
       "scipy": "1.18.1",
       "statsmodels": "0.15.0",
